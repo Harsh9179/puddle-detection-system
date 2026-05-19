@@ -1,0 +1,22 @@
+# Puddle Detection System — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core
+opencv-python>=4.8.0        # Frame capture, drawing, display
+numpy>=1.24.0               # Array operations
+
+# OpenVINO — Intel CPU/GPU inference (recommended for Intel hardware)
+# Includes all needed runtime components
+openvino>=2024.0.0
+
+# ── GPU (Intel iGPU) ──────────────────────────────────────────────────────────
+# OpenVINO GPU plugin is bundled in the openvino package above.
+# To use Intel iGPU, just run with: --device GPU
+# No extra install needed.
+
+# ── Usage Examples ────────────────────────────────────────────────────────────
+# python puddle_detector.py --model best_openvino_model --source video.mp4
+# python puddle_detector.py --model best_openvino_model --source rtsp://admin:pass@192.168.1.1:554
+# python puddle_detector.py --model best_openvino_model --source video.mp4 --device GPU
+# python puddle_detector.py --model best_openvino_model --source video.mp4 --no-debug   # headless/production
+# python puddle_detector.py --model best_openvino_model --source video.mp4 --frame-skip 1 --conf 0.35  # max accuracy
